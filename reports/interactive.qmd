@@ -1,0 +1,30 @@
+---
+title: "Health Spending and Life Expectancy in Europe"
+subtitle: "Interactive chart of the project template"
+format:
+  html:
+    embed-resources: true
+execute:
+  echo: false
+  warning: false
+  daemon: false  # a fresh Python for every render
+---
+
+```{python}
+import pandas as pd
+
+from my_project import figures
+from my_project.config import PROCESSED, SETTINGS
+
+year = SETTINGS["report"]["year"]
+panel = pd.read_parquet(PROCESSED / "panel.parquet")
+data = figures.cross_section(panel, year)
+```
+
+Each point is a country in `{python} str(year)`. Hover over a point to see the country and its values.
+
+```{python}
+figures.spending_chart(data)
+```
+
+An interactive chart carries the data that it plots, and anybody who opens the file can read them. Show only aggregated data that may be published.

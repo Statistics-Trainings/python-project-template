@@ -1,0 +1,15 @@
+# Settings of the project. The code reads them through src/my_project/config.py.
+
+[data]
+# Folder of the data, relative to this file. The environment variable PROJECT_DATA
+# overrides it, for example to point the same code to the real data inside a
+# secure environment.
+folder = "data"
+
+[collect]
+first_year = 2012
+pause = 1.0  # seconds between two requests to the same server
+
+[report]
+# The year that the report describes. The build step checks that it has data.
+year = 2022

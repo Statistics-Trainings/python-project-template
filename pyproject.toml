@@ -1,0 +1,30 @@
+[project]
+name = "my-project"
+version = "0.1.0"
+description = "Replace this with one sentence on your research question"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "duckdb>=2.0",
+    "great-tables",
+    "jupyter",
+    "pandas>=3.1",
+    "plotly",
+    "plotnine",
+    "pyarrow",
+    "python-dotenv",
+    "requests",
+]
+
+[dependency-groups]
+dev = ["pypdf", "pytest", "ruff"]
+
+[build-system]
+requires = ["uv_build>=0.10,<0.14"]
+build-backend = "uv_build"
+
+[tool.ruff]
+line-length = 100
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

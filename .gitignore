@@ -1,0 +1,18 @@
+# Environment and caches
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+
+# Passwords, API keys and tokens
+.env
+
+# Data: the code downloads or creates them (see README.md)
+data/raw/
+data/processed/
+logs/
+
+# Intermediate files of Quarto
+.quarto/
+reports/*_files/
+**/*.quarto_ipynb

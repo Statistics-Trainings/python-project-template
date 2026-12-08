@@ -1,0 +1,67 @@
+---
+title: "Health Spending and Life Expectancy in Europe"
+subtitle: "Example report of the project template"
+author: "Names of the group members"
+date: today
+format:
+  typst:
+    papersize: a4
+    section-numbering: "1."
+execute:
+  echo: false
+  warning: false
+  daemon: false  # a fresh Python for every render
+---
+
+```{python}
+import json
+
+import pandas as pd
+
+from my_project import figures
+from my_project.config import PROCESSED, SETTINGS
+
+year = SETTINGS["report"]["year"]
+panel = pd.read_parquet(PROCESSED / "panel.parquet")
+downloads = json.loads((PROCESSED / "downloads.json").read_text(encoding="utf-8"))
+data = figures.cross_section(panel, year)
+correlation = data["health_exp"].corr(data["life_exp"])
+dates = " and ".join(sorted({download["date"] for download in downloads.values()}))
+```
+
+## Introduction
+
+Replace this example with your research question, the reason why it matters and your main result, in one or two paragraphs. The report has at most ten pages.
+
+## Data
+
+Eurostat publishes life expectancy at birth (dataset demo_mlexpec) and current health expenditure in purchasing power standards per inhabitant (dataset hlth_sha11_hf). Both series were downloaded through the Eurostat API (`{python} dates`). In `{python} str(year)`, `{python} str(len(data))` countries report both values.
+
+## Results
+
+Life expectancy is higher in countries that spend more on health (@fig-spending). The correlation across the countries is `{python} f"{correlation:.2f}"`. @tbl-extremes lists the countries with the highest and the lowest life expectancy.
+
+::: {#fig-spending}
+
+```{python}
+figures.spending_plot(data)
+```
+
+Life expectancy at birth and health expenditure per inhabitant. The interactive version of the chart is in `interactive.html`.
+:::
+
+```{python}
+#| label: tbl-extremes
+#| tbl-cap: "Countries with the highest and the lowest life expectancy"
+figures.extremes_table(data)
+```
+
+## Limitations
+
+Replace this with the limits of your data and your method. In the example, the correlation describes an association between countries, not the effect of health spending.
+
+## AI use statement
+
+Replace this paragraph with your statement. Name the tools that you used, what you used them for and how you checked their output, for example:
+
+> We used GitHub Copilot in VS Code to write the first version of the collection in `src/my_project/collect.py` and the tests in `tests/`. We reviewed every change, ran the tests and compared 20 downloaded values with the Eurostat website by hand. The research question, the analysis and the text of the report are our own.
